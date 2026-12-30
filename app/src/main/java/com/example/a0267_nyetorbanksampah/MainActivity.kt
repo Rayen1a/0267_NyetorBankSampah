@@ -5,43 +5,51 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import com.example.a0267_nyetorbanksampah.data.local.TokenManager
+import com.example.a0267_nyetorbanksampah.data.network.RetrofitClient
+import com.example.a0267_nyetorbanksampah.data.repository.AuthRepository
+import com.example.a0267_nyetorbanksampah.data.repository.BankSampahRepository
+import com.example.a0267_nyetorbanksampah.ui.navigation.AppNavigation
 import com.example.a0267_nyetorbanksampah.ui.theme._0267_NyetorBankSampahTheme
+import com.example.a0267_nyetorbanksampah.ui.viewmodel.AuthViewModel
+import com.example.a0267_nyetorbanksampah.ui.viewmodel.CategoryRewardViewModel
+import com.example.a0267_nyetorbanksampah.ui.viewmodel.DepositViewModel
+import com.example.a0267_nyetorbanksampah.ui.viewmodel.RedemptionViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
         setContent {
             _0267_NyetorBankSampahTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    val tokenManager = remember { TokenManager(applicationContext) }
+                    val apiService = remember { RetrofitClient.getApiService(applicationContext) }
+
+                    val authRepository = remember { AuthRepository(apiService, tokenManager) }
+                    val bankSampahRepository = remember { BankSampahRepository(apiService) }
+
+                    val authViewModel = remember { AuthViewModel(authRepository) }
+                    val categoryRewardViewModel = remember { CategoryRewardViewModel(bankSampahRepository) }
+                    val depositViewModel = remember { DepositViewModel(bankSampahRepository) }
+                    val redemptionViewModel = remember { RedemptionViewModel(bankSampahRepository) }
+
+                    AppNavigation(
+                        authViewModel = authViewModel,
+                        categoryRewardViewModel = categoryRewardViewModel,
+                        depositViewModel = depositViewModel,
+                        redemptionViewModel = redemptionViewModel
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    _0267_NyetorBankSampahTheme {
-        Greeting("Android")
     }
 }
