@@ -16,7 +16,6 @@ import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -47,10 +46,9 @@ fun RegisterScreen(
     onNavigateBackToLogin: () -> Unit
 ) {
     var nama by remember { mutableStateOf("") }
+    var blokRumah by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    var noHp by remember { mutableStateOf("") }
-    var alamat by remember { mutableStateOf("") }
     var telegramChatId by remember { mutableStateOf("") }
     var validationError by remember { mutableStateOf<String?>(null) }
 
@@ -102,6 +100,20 @@ fun RegisterScreen(
         Spacer(modifier = Modifier.height(12.dp))
 
         OutlinedTextField(
+            value = blokRumah,
+            onValueChange = {
+                blokRumah = it
+                validationError = null
+            },
+            label = { Text("Blok Rumah *") },
+            leadingIcon = { Icon(Icons.Default.Home, contentDescription = null) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        OutlinedTextField(
             value = email,
             onValueChange = {
                 email = it
@@ -127,29 +139,6 @@ fun RegisterScreen(
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        OutlinedTextField(
-            value = noHp,
-            onValueChange = { noHp = it },
-            label = { Text("No. HP (opsional)") },
-            leadingIcon = { Icon(Icons.Default.Phone, contentDescription = null) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        OutlinedTextField(
-            value = alamat,
-            onValueChange = { alamat = it },
-            label = { Text("Alamat (opsional)") },
-            leadingIcon = { Icon(Icons.Default.Home, contentDescription = null) },
-            maxLines = 2,
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -186,17 +175,23 @@ fun RegisterScreen(
             onClick = {
                 val chatIdRegex = Regex("^-?\\d+$")
                 when {
-                    nama.isBlank() || email.isBlank() || password.isBlank() -> {
-                        validationError = "Nama, email, dan password wajib diisi"
+                    nama.trim().length < 3 -> {
+                        validationError = "Nama lengkap wajib diisi (minimal 3 karakter)"
+                    }
+                    blokRumah.trim().length < 2 -> {
+                        validationError = "Alamat blok rumah wajib diisi"
+                    }
+                    email.isBlank() || !android.util.Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches() -> {
+                        validationError = "Format email tidak valid"
                     }
                     password.length < 6 -> {
-                        validationError = "Password minimal 6 karakter"
+                        validationError = "Kata sandi minimal harus terdiri dari 6 karakter"
                     }
                     telegramChatId.isBlank() || !chatIdRegex.matches(telegramChatId.trim()) -> {
                         validationError = "Telegram Chat ID wajib diisi dengan angka yang valid"
                     }
                     else -> {
-                        authViewModel.register(nama, email, password, noHp, alamat, telegramChatId)
+                        authViewModel.register(nama, blokRumah, email, password, telegramChatId)
                     }
                 }
             },

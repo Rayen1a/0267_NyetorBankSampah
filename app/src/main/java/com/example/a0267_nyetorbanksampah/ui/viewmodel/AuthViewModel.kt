@@ -31,19 +31,19 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
 
     fun register(
         nama: String,
+        blokRumah: String,
         email: String,
         password: String,
-        noHp: String? = null,
-        alamat: String? = null
+        telegramChatId: String
     ) {
         viewModelScope.launch {
             _registerState.value = Resource.Loading
             _registerState.value = repository.register(
                 nama = nama.trim(),
+                blokRumah = blokRumah.trim(),
                 email = email.trim(),
                 password = password,
-                noHp = noHp?.trim()?.ifBlank { null },
-                alamat = alamat?.trim()?.ifBlank { null }
+                telegramChatId = telegramChatId.trim()
             )
         }
     }

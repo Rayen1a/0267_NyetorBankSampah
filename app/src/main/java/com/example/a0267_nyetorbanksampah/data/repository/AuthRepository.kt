@@ -18,14 +18,13 @@ class AuthRepository(
             val response = apiService.login(LoginRequest(email, password))
             if (response.isSuccessful && response.body() != null) {
                 val body = response.body()!!
-                val authData = body.data
-                val token = authData?.token ?: authData?.accessToken
-                val user = authData?.user
+                val token = body.token
+                val user = body.user
 
                 if (!token.isNullOrBlank() && user != null) {
                     tokenManager.saveSession(
                         accessToken = token,
-                        refreshToken = authData.refreshToken,
+                        refreshToken = body.refreshToken,
                         role = user.role,
                         name = user.nama,
                         userId = user.id
@@ -44,19 +43,19 @@ class AuthRepository(
 
     suspend fun register(
         nama: String,
+        blokRumah: String,
         email: String,
         password: String,
-        noHp: String? = null,
-        alamat: String? = null
+        telegramChatId: String
     ): Resource<AuthResponse> {
         return try {
             val response = apiService.register(
                 RegisterRequest(
                     nama = nama,
+                    blokRumah = blokRumah,
                     email = email,
                     password = password,
-                    noHp = noHp,
-                    alamat = alamat
+                    telegramChatId = telegramChatId
                 )
             )
             if (response.isSuccessful && response.body() != null) {

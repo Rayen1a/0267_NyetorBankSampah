@@ -9,45 +9,40 @@ data class LoginRequest(
 
 data class RegisterRequest(
     val nama: String,
+    @SerializedName("blok_rumah")
+    val blokRumah: String,
     val email: String,
     val password: String,
-    @SerializedName("no_hp")
-    val noHp: String? = null,
-    val alamat: String? = null
+    @SerializedName("telegram_chat_id")
+    val telegramChatId: String
 )
 
 data class RefreshRequest(
-    @SerializedName("refresh_token")
     val refreshToken: String
 )
 
 data class UserData(
     val id: Int,
     val nama: String,
+    @SerializedName("blok_rumah")
+    val blokRumah: String? = null,
     val email: String,
     val role: String,
+    @SerializedName("telegram_chat_id")
+    val telegramChatId: String? = null,
     @SerializedName("total_poin")
     val totalPoin: Int = 0,
     @SerializedName("total_berat_kg")
-    val totalBeratKg: Double = 0.0,
-    @SerializedName("no_hp")
-    val noHp: String? = null,
-    val alamat: String? = null
-)
-
-data class AuthData(
-    val token: String? = null,
-    @SerializedName("access_token")
-    val accessToken: String? = null,
-    @SerializedName("refresh_token")
-    val refreshToken: String? = null,
-    val user: UserData? = null
+    val totalBeratKg: Double = 0.0
 )
 
 data class AuthResponse(
     val success: Boolean = false,
     val message: String? = null,
-    val data: AuthData? = null
+    val token: String? = null,
+    val refreshToken: String? = null,
+    val user: UserData? = null,
+    val data: UserData? = null // untuk respons register
 )
 
 data class ProfileResponse(
