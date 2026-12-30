@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.Send
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -50,6 +51,7 @@ fun RegisterScreen(
     var password by remember { mutableStateOf("") }
     var noHp by remember { mutableStateOf("") }
     var alamat by remember { mutableStateOf("") }
+    var telegramChatId by remember { mutableStateOf("") }
     var validationError by remember { mutableStateOf<String?>(null) }
 
     val registerState by authViewModel.registerState.collectAsState()
@@ -151,6 +153,22 @@ fun RegisterScreen(
             modifier = Modifier.fillMaxWidth()
         )
 
+        Spacer(modifier = Modifier.height(12.dp))
+
+        OutlinedTextField(
+            value = telegramChatId,
+            onValueChange = {
+                telegramChatId = it
+                validationError = null
+            },
+            label = { Text("Telegram Chat ID *") },
+            leadingIcon = { Icon(Icons.Default.Send, contentDescription = null) },
+            supportingText = { Text("Wajib angka valid untuk notifikasi bot Telegram") },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
+
         val errorMessage = validationError ?: (registerState as? Resource.Error)?.message
         if (!errorMessage.isNullOrBlank()) {
             Spacer(modifier = Modifier.height(8.dp))
@@ -166,6 +184,7 @@ fun RegisterScreen(
 
         Button(
             onClick = {
+                val chatIdRegex = Regex("^-?\\d+$")
                 when {
                     nama.isBlank() || email.isBlank() || password.isBlank() -> {
                         validationError = "Nama, email, dan password wajib diisi"
@@ -173,8 +192,11 @@ fun RegisterScreen(
                     password.length < 6 -> {
                         validationError = "Password minimal 6 karakter"
                     }
+                    telegramChatId.isBlank() || !chatIdRegex.matches(telegramChatId.trim()) -> {
+                        validationError = "Telegram Chat ID wajib diisi dengan angka yang valid"
+                    }
                     else -> {
-                        authViewModel.register(nama, email, password, noHp, alamat)
+                        authViewModel.register(nama, email, password, noHp, alamat, telegramChatId)
                     }
                 }
             },
