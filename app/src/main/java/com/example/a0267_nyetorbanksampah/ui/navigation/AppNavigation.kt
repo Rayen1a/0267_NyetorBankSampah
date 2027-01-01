@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.a0267_nyetorbanksampah.ui.screens.ProfileScreen
 import com.example.a0267_nyetorbanksampah.ui.screens.admin.HomeAdminScreen
 import com.example.a0267_nyetorbanksampah.ui.screens.admin.ManageCategoryRewardScreen
 import com.example.a0267_nyetorbanksampah.ui.screens.admin.VerifyTransactionScreen
@@ -68,20 +69,31 @@ fun AppNavigation(
             )
         }
 
-        // ========================
-        // NASABAH
-        // ========================
-        composable(Screen.HomeNasabah.route) {
-            HomeNasabahScreen(
+        composable(Screen.Profile.route) {
+            ProfileScreen(
                 authViewModel = authViewModel,
-                onNavigateToDeposit = { navController.navigate(Screen.Deposit.route) },
-                onNavigateToReward = { navController.navigate(Screen.Reward.route) },
+                onBack = { navController.popBackStack() },
                 onLogout = {
                     authViewModel.logout()
                     navController.navigate(Screen.Login.route) {
                         popUpTo(0) { inclusive = true }
                     }
                 }
+            )
+        }
+
+        // ========================
+        // NASABAH
+        // ========================
+        composable(Screen.HomeNasabah.route) {
+            HomeNasabahScreen(
+                authViewModel = authViewModel,
+                categoryRewardViewModel = categoryRewardViewModel,
+                depositViewModel = depositViewModel,
+                redemptionViewModel = redemptionViewModel,
+                onNavigateToDeposit = { navController.navigate(Screen.Deposit.route) },
+                onNavigateToReward = { navController.navigate(Screen.Reward.route) },
+                onNavigateToProfile = { navController.navigate(Screen.Profile.route) }
             )
         }
 
@@ -107,14 +119,12 @@ fun AppNavigation(
         composable(Screen.HomeAdmin.route) {
             HomeAdminScreen(
                 authViewModel = authViewModel,
+                categoryRewardViewModel = categoryRewardViewModel,
+                depositViewModel = depositViewModel,
+                redemptionViewModel = redemptionViewModel,
                 onNavigateToManage = { navController.navigate(Screen.ManageCategoryReward.route) },
                 onNavigateToVerify = { navController.navigate(Screen.VerifyTransaction.route) },
-                onLogout = {
-                    authViewModel.logout()
-                    navController.navigate(Screen.Login.route) {
-                        popUpTo(0) { inclusive = true }
-                    }
-                }
+                onNavigateToProfile = { navController.navigate(Screen.Profile.route) }
             )
         }
 
