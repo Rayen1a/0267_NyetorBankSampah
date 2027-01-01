@@ -4,6 +4,7 @@ import com.google.gson.annotations.SerializedName
 
 data class RewardItem(
     val id: Int,
+    @SerializedName("nama_reward")
     val nama: String,
     @SerializedName("poin_dibutuhkan")
     val poinDibutuhkan: Int = 0,
@@ -12,6 +13,7 @@ data class RewardItem(
 )
 
 data class RewardRequest(
+    @SerializedName("nama_reward")
     val nama: String,
     @SerializedName("poin_dibutuhkan")
     val poinDibutuhkan: Int,
