@@ -140,7 +140,7 @@ fun VerifyTransactionScreen(
                                 }
                                 Text("Kategori: ${item.category?.nama ?: "-"} • Estimasi: ${item.estimasiBeratKg} kg")
 
-                                if (item.status.equals("pending", ignoreCase = true)) {
+                                if (item.status.equals("Menunggu", ignoreCase = true)) {
                                     val beratInput = beratAktualMap[item.id] ?: item.estimasiBeratKg.toString()
                                     OutlinedTextField(
                                         value = beratInput,
@@ -150,27 +150,16 @@ fun VerifyTransactionScreen(
                                         singleLine = true,
                                         modifier = Modifier.fillMaxWidth()
                                     )
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                    Button(
+                                        onClick = {
+                                            val actual = beratInput.toDoubleOrNull()
+                                            if (actual != null && actual > 0) {
+                                                depositViewModel.approveDeposit(item.id, actual)
+                                            }
+                                        },
+                                        modifier = Modifier.fillMaxWidth()
                                     ) {
-                                        Button(
-                                            onClick = {
-                                                val actual = beratInput.toDoubleOrNull()
-                                                if (actual != null && actual > 0) {
-                                                    depositViewModel.approveDeposit(item.id, actual)
-                                                }
-                                            },
-                                            modifier = Modifier.weight(1f)
-                                        ) {
-                                            Text("Setujui")
-                                        }
-                                        OutlinedButton(
-                                            onClick = { depositViewModel.rejectDeposit(item.id) },
-                                            modifier = Modifier.weight(1f)
-                                        ) {
-                                            Text("Tolak")
-                                        }
+                                        Text("Setujui")
                                     }
                                 }
                             }
@@ -199,14 +188,14 @@ fun VerifyTransactionScreen(
                                         fontWeight = FontWeight.Bold
                                     )
                                 }
-                                Text("Hadiah: ${item.reward?.nama ?: "-"} (${item.jumlah}x • ${item.totalPoin} poin)")
+                                Text("Hadiah: ${item.reward?.nama ?: "-"} (${item.totalPoin} poin)")
 
-                                if (item.status.equals("pending", ignoreCase = true)) {
+                                if (item.status.equals("Menunggu", ignoreCase = true)) {
                                     val alasan = alasanTolakMap[item.id] ?: ""
                                     OutlinedTextField(
                                         value = alasan,
                                         onValueChange = { alasanTolakMap[item.id] = it },
-                                        label = { Text("Alasan penolakan (jika ditolak)") },
+                                        label = { Text("Alasan penolakan (min. 5 karakter)") },
                                         singleLine = true,
                                         modifier = Modifier.fillMaxWidth()
                                     )
