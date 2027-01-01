@@ -6,24 +6,23 @@ data class RedemptionItem(
     val id: Int,
     @SerializedName("user_id")
     val userId: Int? = null,
-    @SerializedName("reward_id")
+    @SerializedName("reward_item_id")
     val rewardId: Int? = null,
-    val jumlah: Int = 1,
-    @SerializedName("total_poin")
+    @SerializedName("poin_ditukar")
     val totalPoin: Int = 0,
-    val status: String = "pending",
+    val status: String = "Menunggu",
     @SerializedName("alasan_penolakan")
     val alasanPenolakan: String? = null,
     @SerializedName("created_at")
     val createdAt: String? = null,
     val user: UserData? = null,
+    @SerializedName("reward_item")
     val reward: RewardItem? = null
 )
 
 data class CreateRedemptionRequest(
-    @SerializedName("reward_id")
-    val rewardId: Int,
-    val jumlah: Int = 1
+    @SerializedName("reward_item_id")
+    val rewardId: Int
 )
 
 data class RejectRedemptionRequest(
