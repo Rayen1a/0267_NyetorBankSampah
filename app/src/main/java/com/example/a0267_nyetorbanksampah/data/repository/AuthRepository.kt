@@ -4,6 +4,7 @@ import com.example.a0267_nyetorbanksampah.data.local.TokenManager
 import com.example.a0267_nyetorbanksampah.data.model.AuthResponse
 import com.example.a0267_nyetorbanksampah.data.model.LoginRequest
 import com.example.a0267_nyetorbanksampah.data.model.RegisterRequest
+import com.example.a0267_nyetorbanksampah.data.model.UpdateProfileRequest
 import com.example.a0267_nyetorbanksampah.data.model.UserData
 import com.example.a0267_nyetorbanksampah.data.network.ApiService
 import com.example.a0267_nyetorbanksampah.util.Resource
@@ -75,6 +76,40 @@ class AuthRepository(
                 Resource.Success(response.body()!!.data!!)
             } else {
                 Resource.Error(response.body()?.message ?: "Gagal memuat profil (${response.code()})")
+            }
+        } catch (e: Exception) {
+            Resource.Error(e.localizedMessage ?: "Terjadi kesalahan jaringan")
+        }
+    }
+
+    suspend fun updateProfile(
+        nama: String,
+        blokRumah: String,
+        telegramChatId: String
+    ): Resource<UserData> {
+        return try {
+            val response = apiService.updateProfile(
+                UpdateProfileRequest(
+                    nama = nama,
+                    blokRumah = blokRumah,
+                    telegramChatId = telegramChatId
+                )
+            )
+            if (response.isSuccessful && response.body()?.data != null) {
+                val updatedUser = response.body()!!.data!!
+                // Perbarui nama yang tersimpan di sesi lokal
+                tokenManager.getAccessToken()?.let { token ->
+                    tokenManager.saveSession(
+                        accessToken = token,
+                        refreshToken = tokenManager.getRefreshToken(),
+                        role = updatedUser.role,
+                        name = updatedUser.nama,
+                        userId = updatedUser.id
+                    )
+                }
+                Resource.Success(updatedUser)
+            } else {
+                Resource.Error(response.body()?.message ?: "Gagal memperbarui profil (${response.code()})")
             }
         } catch (e: Exception) {
             Resource.Error(e.localizedMessage ?: "Terjadi kesalahan jaringan")
