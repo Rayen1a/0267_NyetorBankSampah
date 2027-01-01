@@ -50,3 +50,11 @@ data class ProfileResponse(
     val message: String? = null,
     val data: UserData? = null
 )
+
+data class UpdateProfileRequest(
+    val nama: String,
+    @SerializedName("blok_rumah")
+    val blokRumah: String,
+    @SerializedName("telegram_chat_id")
+    val telegramChatId: String
+)
