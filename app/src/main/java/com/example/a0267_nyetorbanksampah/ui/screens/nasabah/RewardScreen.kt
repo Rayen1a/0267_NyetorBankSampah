@@ -124,7 +124,7 @@ fun RewardScreen(
                                         }
                                     }
                                     Button(
-                                        onClick = { redemptionViewModel.createRedemption(reward.id, 1) },
+                                        onClick = { redemptionViewModel.createRedemption(reward.id) },
                                         enabled = reward.stok > 0
                                     ) {
                                         Text("Tukar")
@@ -175,7 +175,7 @@ fun RewardScreen(
                                             fontWeight = FontWeight.Bold
                                         )
                                     }
-                                    Text("Jumlah: ${item.jumlah} • Total: ${item.totalPoin} poin")
+                                    Text("Total: ${item.totalPoin} poin")
                                     if (!item.alasanPenolakan.isNullOrBlank()) {
                                         Text(
                                             "Alasan penolakan: ${item.alasanPenolakan}",
