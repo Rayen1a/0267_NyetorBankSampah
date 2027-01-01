@@ -4,18 +4,18 @@ import com.google.gson.annotations.SerializedName
 
 data class TrashCategory(
     val id: Int,
+    @SerializedName("nama_kategori")
     val nama: String,
     @SerializedName("poin_per_kg")
     val poinPerKg: Int = 0,
-    val satuan: String? = "kg",
     val deskripsi: String? = null
 )
 
 data class CategoryRequest(
+    @SerializedName("nama_kategori")
     val nama: String,
     @SerializedName("poin_per_kg")
     val poinPerKg: Int,
-    val satuan: String = "kg",
     val deskripsi: String? = null
 )
 
