@@ -11,6 +11,7 @@ import com.example.a0267_nyetorbanksampah.data.model.DepositListResponse
 import com.example.a0267_nyetorbanksampah.data.model.DepositResponse
 import com.example.a0267_nyetorbanksampah.data.model.LoginRequest
 import com.example.a0267_nyetorbanksampah.data.model.ProfileResponse
+import com.example.a0267_nyetorbanksampah.data.model.UpdateProfileRequest
 import com.example.a0267_nyetorbanksampah.data.model.RedemptionListResponse
 import com.example.a0267_nyetorbanksampah.data.model.RedemptionResponse
 import com.example.a0267_nyetorbanksampah.data.model.RefreshRequest
@@ -50,6 +51,11 @@ interface ApiService {
 
     @GET("api/auth/profile")
     suspend fun getProfile(): Response<ProfileResponse>
+
+    @PUT("api/auth/profile")
+    suspend fun updateProfile(
+        @Body request: UpdateProfileRequest
+    ): Response<ProfileResponse>
 
     // ========================
     // CATEGORIES
