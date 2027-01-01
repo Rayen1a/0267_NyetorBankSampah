@@ -26,9 +26,9 @@ class RedemptionViewModel(private val repository: BankSampahRepository) : ViewMo
         }
     }
 
-    fun createRedemption(rewardId: Int, jumlah: Int = 1) {
+    fun createRedemption(rewardId: Int) {
         viewModelScope.launch {
-            when (val result = repository.createRedemption(CreateRedemptionRequest(rewardId, jumlah))) {
+            when (val result = repository.createRedemption(CreateRedemptionRequest(rewardId))) {
                 is Resource.Success -> {
                     _actionMessage.value = "Penukaran poin berhasil diajukan"
                     loadRedemptions()
