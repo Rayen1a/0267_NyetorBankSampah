@@ -12,9 +12,9 @@ data class DepositItem(
     val estimasiBeratKg: Double = 0.0,
     @SerializedName("berat_aktual_kg")
     val beratAktualKg: Double? = null,
-    @SerializedName("total_poin")
+    @SerializedName("poin_didapat")
     val totalPoin: Int? = null,
-    val status: String = "pending",
+    val status: String = "Menunggu",
     val catatan: String? = null,
     @SerializedName("created_at")
     val createdAt: String? = null,
