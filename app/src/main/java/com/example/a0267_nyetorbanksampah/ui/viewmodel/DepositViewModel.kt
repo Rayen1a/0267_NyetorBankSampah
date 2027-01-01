@@ -67,19 +67,6 @@ class DepositViewModel(private val repository: BankSampahRepository) : ViewModel
         }
     }
 
-    fun rejectDeposit(id: Int) {
-        viewModelScope.launch {
-            when (val result = repository.rejectDeposit(id)) {
-                is Resource.Success -> {
-                    _actionMessage.value = result.data
-                    loadDeposits()
-                }
-                is Resource.Error -> _actionMessage.value = result.message
-                is Resource.Loading -> Unit
-            }
-        }
-    }
-
     fun clearMessage() {
         _actionMessage.value = null
     }
