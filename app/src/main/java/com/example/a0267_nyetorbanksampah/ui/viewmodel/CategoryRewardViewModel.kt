@@ -51,6 +51,19 @@ class CategoryRewardViewModel(private val repository: BankSampahRepository) : Vi
         }
     }
 
+    fun updateCategory(id: Int, nama: String, poinPerKg: Int, deskripsi: String? = null) {
+        viewModelScope.launch {
+            when (val result = repository.updateCategory(id, CategoryRequest(nama, poinPerKg, deskripsi = deskripsi))) {
+                is Resource.Success -> {
+                    _actionMessage.value = "Kategori berhasil diperbarui"
+                    loadCategories()
+                }
+                is Resource.Error -> _actionMessage.value = result.message
+                is Resource.Loading -> Unit
+            }
+        }
+    }
+
     fun deleteCategory(id: Int) {
         viewModelScope.launch {
             when (val result = repository.deleteCategory(id)) {
@@ -69,6 +82,19 @@ class CategoryRewardViewModel(private val repository: BankSampahRepository) : Vi
             when (val result = repository.createReward(RewardRequest(nama, poinDibutuhkan, stok, deskripsi))) {
                 is Resource.Success -> {
                     _actionMessage.value = "Hadiah berhasil ditambahkan"
+                    loadRewards()
+                }
+                is Resource.Error -> _actionMessage.value = result.message
+                is Resource.Loading -> Unit
+            }
+        }
+    }
+
+    fun updateReward(id: Int, nama: String, poinDibutuhkan: Int, stok: Int, deskripsi: String? = null) {
+        viewModelScope.launch {
+            when (val result = repository.updateReward(id, RewardRequest(nama, poinDibutuhkan, stok, deskripsi))) {
+                is Resource.Success -> {
+                    _actionMessage.value = "Hadiah berhasil diperbarui"
                     loadRewards()
                 }
                 is Resource.Error -> _actionMessage.value = result.message
