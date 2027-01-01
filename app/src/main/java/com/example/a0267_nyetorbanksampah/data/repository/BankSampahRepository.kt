@@ -180,19 +180,6 @@ class BankSampahRepository(private val apiService: ApiService) {
         }
     }
 
-    suspend fun rejectDeposit(id: Int): Resource<String> {
-        return try {
-            val response = apiService.rejectDeposit(id)
-            if (response.isSuccessful) {
-                Resource.Success(response.body()?.message ?: "Setoran ditolak")
-            } else {
-                Resource.Error("Gagal menolak setoran (${response.code()})")
-            }
-        } catch (e: Exception) {
-            Resource.Error(e.localizedMessage ?: "Terjadi kesalahan jaringan")
-        }
-    }
-
     // ========================
     // REDEMPTIONS (TUKAR POIN)
     // ========================
