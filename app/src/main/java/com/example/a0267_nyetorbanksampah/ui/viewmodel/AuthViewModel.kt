@@ -22,6 +22,8 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
     private val _profileState = MutableStateFlow<Resource<UserData>?>(null)
     val profileState: StateFlow<Resource<UserData>?> = _profileState.asStateFlow()
 
+    private val _actionMessage = MutableStateFlow<String?>(null)
+    val actionMessage: StateFlow<String?> = _actionMessage.asStateFlow()
     fun login(email: String, password: String) {
         viewModelScope.launch {
             _loginState.value = Resource.Loading
@@ -48,6 +50,29 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         }
     }
 
+    fun updateProfile(
+        nama: String,
+        blokRumah: String,
+        telegramChatId: String
+    ) {
+        viewModelScope.launch {
+            when (val result = repository.updateProfile(
+                nama = nama.trim(),
+                blokRumah = blokRumah.trim(),
+                telegramChatId = telegramChatId.trim()
+            )) {
+                is Resource.Success -> {
+                    _profileState.value = Resource.Success(result.data)
+                    _actionMessage.value = "Profil berhasil diperbarui."
+                }
+                is Resource.Error -> {
+                    _actionMessage.value = result.message
+                }
+                is Resource.Loading -> Unit
+            }
+        }
+    }
+
     fun loadProfile() {
         viewModelScope.launch {
             _profileState.value = Resource.Loading
@@ -64,6 +89,10 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
     fun resetStates() {
         _loginState.value = null
         _registerState.value = null
+    }
+
+    fun clearMessage() {
+        _actionMessage.value = null
     }
 
     fun logout() {
